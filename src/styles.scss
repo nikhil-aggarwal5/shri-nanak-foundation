@@ -112,25 +112,6 @@ a {
   margin-right: auto;
 }
 
-.btn-snf {
-  display: inline-block;
-  background: var(--accent);
-  color: var(--white);
-  border: 2px solid var(--accent);
-  border-radius: 4px;
-  padding: 9px 22px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s;
-
-  &:hover {
-    background: transparent;
-    color: var(--accent);
-  }
-}
-
 @media (max-width: 768px) {
   .heading {
     min-height: 0;

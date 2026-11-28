@@ -106,19 +106,6 @@ section:nth-child(even) {
   margin-right: auto;
 }
 
-.sublabel {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 10px;
-}
-
-.sublabel--light {
-  color: var(--accent-light);
-}
-
 .camps-intro-text {
   font-size: 1rem;
   color: var(--text-muted);
@@ -148,15 +135,6 @@ section:nth-child(even) {
   left: 0;
   color: var(--accent);
   font-size: 0.9rem;
-}
-
-.bullet-list--light li {
-  color: rgba(255, 255, 255, 0.80);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-.bullet-list--light li::before {
-  color: var(--accent-light);
 }
 
 /* ── HERO ── */
@@ -401,157 +379,6 @@ section:nth-child(even) {
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* ── EVENT CARDS ── */
-.events-list {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-}
-
-.event-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-
-.event-header {
-  background: var(--primary);
-  color: var(--white);
-  padding: 22px 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.event-header h3 {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 600;
-}
-
-.event-meta {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.event-meta span {
-  font-size: 0.85rem;
-  background: rgba(255, 255, 255, 0.12);
-  padding: 4px 12px;
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.event-body {
-  padding: 28px 32px;
-}
-
-.event-cols {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 24px;
-  margin-top: 20px;
-}
-
-.event-col-box {
-  background: var(--off-white);
-  border-radius: 6px;
-  padding: 18px 20px;
-}
-
-.event-col-box h4 {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 12px;
-}
-
-.highlights-label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin: 22px 0 10px;
-}
-
-.tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.tag {
-  background: var(--gray-light);
-  color: var(--primary);
-  padding: 5px 14px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  border: 1px solid var(--border);
-}
-
-.tag--accent {
-  background: var(--accent-bg);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-/* ── MSME WEEK BANNER ── */
-.msme-week-banner {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
-  color: var(--white);
-  border-radius: 10px;
-  padding: 40px 36px;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: start;
-}
-
-.msme-week-banner h3 {
-  font-family: var(--font-display);
-  font-size: 1.8rem;
-  margin-bottom: 10px;
-}
-
-.msme-week-banner p {
-  color: rgba(255, 255, 255, 0.80);
-  font-size: 0.97rem;
-  margin-bottom: 20px;
-}
-
-.date-badge {
-  display: inline-block;
-  background: var(--accent);
-  color: var(--white);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  padding: 5px 14px;
-  border-radius: 3px;
-  margin-bottom: 14px;
-}
-
-.week-desc {
-  font-size: 0.97rem;
-  color: var(--text-muted);
-  margin-bottom: 16px;
-}
-
 .activity-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -761,6 +588,9 @@ section:nth-child(even) {
 }
 
 .event-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.85rem;
   background: rgba(255, 255, 255, 0.12);
   padding: 4px 12px;
@@ -875,10 +705,6 @@ section:nth-child(even) {
   grid-template-columns: 1fr 1fr 1fr;
 }
 
-.event-photos--5 .photo-featured {
-  grid-column: span 3;
-}
-
 .event-photos--1 {
   grid-template-columns: 1fr;
   max-width: 520px;
@@ -922,9 +748,6 @@ section:nth-child(even) {
     grid-template-columns: 1fr 1fr;
   }
 
-  .event-photos--5 .photo-featured {
-    grid-column: span 2;
-  }
 }
 
 @media (max-width: 680px) {
@@ -957,9 +780,6 @@ section:nth-child(even) {
     grid-template-columns: 1fr;
   }
 
-  .event-photos--5 .photo-featured {
-    grid-column: span 1;
-  }
 }
 /* ── COMPACT SPACING ON SMALL SCREENS ── */
 @media (max-width: 768px) {
