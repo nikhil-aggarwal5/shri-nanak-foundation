@@ -22,7 +22,7 @@
               landscape, accounting skills are crucial for businesses, startups, and professionals. Through this
               initiative, we aim
               to equip individuals with essential Tally skills, <strong>making them job-ready and financially independent. </strong></p><a
-              href="/events/0">more...</a>
+              routerLink="/events/0">more...</a>
           </div>
         </div>
       </div>
@@ -40,7 +40,7 @@
         </h2>
         <div [id]="'collapse'+ item.id" class="accordion-collapse collapse">
           <div class="accordion-body">
-            <p class="d-inline" [innerHTML]="item.description"> </p><a href="/events/{{item.id}}">more...</a>
+            <p class="d-inline" [innerHTML]="item.description"> </p><a [routerLink]="['/events', item.id]">more...</a>
           </div>
         </div>
       </div>

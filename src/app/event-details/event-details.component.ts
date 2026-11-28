@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 @Component({
     selector: 'app-event-details',
-    imports: [],
+    imports: [RouterLink],
     templateUrl: './event-details.component.html',
     styleUrl: './event-details.component.scss'
 })
