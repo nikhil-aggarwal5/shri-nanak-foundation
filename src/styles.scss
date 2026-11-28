@@ -37,6 +37,13 @@ h1, h2, h3, h4 {
   font-family: var(--font-display);
 }
 
+/* custom elements are inline by default; make the page shell blocks */
+app-root,
+app-header,
+app-footer {
+  display: block;
+}
+
 a {
   color: var(--accent);
 
@@ -59,9 +66,12 @@ a {
     linear-gradient(135deg, rgba(6, 36, 36, 0.92) 0%, rgba(10, 53, 53, 0.85) 60%, rgba(13, 64, 64, 0.9) 100%),
     var(--hero-img) center / cover no-repeat;
 
-  h1 {
+  h1,
+  .heading-title {
     position: static;
     transform: none;
+    font-family: var(--font-display);
+    line-height: 1.2;
     color: var(--white);
     font-size: clamp(2rem, 5vw, 3.2rem);
     font-weight: 700;

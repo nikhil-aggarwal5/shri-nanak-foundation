@@ -17,4 +17,9 @@ export class EventsComponent {
     { id: 5, title: '<strong>Blanket Donation Drive – Spreading Warmth and Hope</strong> - 7th January 2024', description: 'On <strong>January 7, 2024,</strong> our organization conducted a <strong>Blanket Donation Drive,</strong> distributing <strong>500 blankets</strong> to individuals in need. This initiative was aimed at providing warmth and comfort to those facing harsh winter conditions, ensuring they could endure the cold with a little more ease. The drive was more than just a distribution of blankets ' },
     { id: 6, title: '<strong>Mega Health Checkup Camp – A Step Towards Community Well-being</strong> - 17th December 2023', description: "On <strong>December 17, 2023,</strong> our organization successfully organized a <strong>Mega Health Checkup Camp,</strong> reinforcing our unwavering commitment to community health and well-being. This initiative aimed to provide essential healthcare services to individuals who may not have easy access to quality medical facilities. We are proud to share that the camp catered to the health needs of more than <strong>250 individuals,</strong> ensuring they received timely medical attention " },
   ];
+
+  /** event titles contain markup; strip it for use in aria-label */
+  plainTitle(html: string): string {
+    return html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+  }
 }

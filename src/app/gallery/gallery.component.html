@@ -3,28 +3,10 @@
         <h1>Gallery</h1>
     </div>
     <div class="page-section">
-        <div class="container">
-            <!-- <h2 class="event-heading">Yoga Day - 2024</h2>
-            <p>Shri Nanak Foundation embraced the spirit of International Yoga Day with a vibrant community event. Recognizing the
-                importance of yoga for physical and mental well-being, the foundation offered free yoga classes for all ages and
-                abilities. The event fostered a sense of togetherness and provided a platform for participants to learn valuable
-                yoga techniques to enhance their overall health.
-            </p> -->
-            <div class=" images justify-content-center d-flex flex-wrap">
-                @for (imge of [1,2,3,4,5,6,7,8,9,10,11,12,13]; track $index) {
-                    <img class="image" [attr.loading]="$first ? 'eager' : 'lazy'" [attr.fetchpriority]="$first ? 'high' : null" src='../../assets/img/gallery/gallery-{{imge}}.jpeg' alt="Shri Nanak Foundation gallery photo {{imge}}">
-                }
-            </div>
+        <div class="images justify-content-center d-flex flex-wrap">
+            @for (imge of [1,2,3,4,5,6,7,8,9,10,11,12,13]; track $index) {
+                <img class="image" [attr.loading]="$first ? 'eager' : 'lazy'" [attr.fetchpriority]="$first ? 'high' : null" src='../../assets/img/gallery/gallery-{{imge}}.jpeg' alt="Shri Nanak Foundation gallery photo {{imge}}">
+            }
         </div>
     </div>
-    <!-- <div class="px-5 w-100 mt-3" style="background-color: #F6F6F6;">
-        <div class="container">
-            <h2 class="event-heading mt-4">Sports Competetion - 2024</h2>
-            <div class="images justify-content-center d-flex flex-wrap">
-                @for (img of [1,2,3,4,5,6,7,8,9,2]; track $index) {
-                <img class="image" loading="lazy" src="../../assets/img/image-1.jpg">
-                }
-            </div>
-        </div>
-    </div> -->
 </div>
