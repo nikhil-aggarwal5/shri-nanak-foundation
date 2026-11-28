@@ -3,9 +3,6 @@
 }
 
 .w-web {
-    width: 100%;
-    max-width: var(--max-width);
-    margin: 0 auto;
     padding-bottom: 20px;
 }
 
@@ -116,7 +113,7 @@
         }
     }
 
-    a:not(.back-btn) {
+    a:not(.back-btn):not(.btn-snf) {
         color: var(--accent);
         font-weight: 700;
     }
@@ -153,24 +150,8 @@
             justify-content: center;
             margin-top: 16px;
 
-            a {
-                padding: 10px 26px;
-                border-radius: 4px;
-                text-decoration: none;
-                background: var(--accent);
-                border: 2px solid var(--accent);
-                color: var(--white);
-                font-weight: 700;
-                transition: background 0.2s, color 0.2s;
-
-                strong {
-                    color: inherit;
-                }
-
-                &:hover {
-                    background: transparent;
-                    color: var(--accent);
-                }
+            a strong {
+                color: inherit;
             }
         }
 

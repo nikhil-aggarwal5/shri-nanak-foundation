@@ -6,20 +6,3 @@
     padding: 48px 24px;
     text-align: center;
 }
-
-.scanner-btn {
-    background: var(--accent);
-    color: var(--white);
-    border: 2px solid var(--accent);
-    border-radius: 4px;
-    padding: 10px 26px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    transition: background 0.2s, color 0.2s;
-
-    &:hover {
-        background: transparent;
-        color: var(--accent);
-    }
-}

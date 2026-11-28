@@ -20,10 +20,12 @@
   --max-width: 1100px;
 }
 
+/* Bootstrap's reboot loads after this file and sets the body font, colour and
+   line-height from these variables, so override the variables (not the properties). */
 body {
-  font-family: var(--font-body);
-  color: var(--text);
-  line-height: 1.7;
+  --bs-body-font-family: var(--font-body);
+  --bs-body-color: var(--text);
+  --bs-body-line-height: 1.7;
   background: var(--white);
 
   .image {
@@ -33,7 +35,6 @@ body {
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  color: var(--primary);
 }
 
 a {
@@ -79,22 +80,66 @@ a {
       transform: translateX(-50%);
     }
   }
-
-  .bg-img {
-    display: none;
-  }
 }
 
-/* ── SHARED SECTION HEADER / BUTTONS ── */
+/* ── LAYOUT ── */
+.container-snf {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
 .page-section {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 44px 24px;
 }
 
+/* centred content column under the page hero (events, event details) */
+.w-web {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+section {
+  padding: 44px 24px;
+  background: var(--white);
+
+  &.alt {
+    background: var(--off-white);
+  }
+}
+
+/* ── SECTION HEADER ── */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+
+  &::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: var(--accent);
+  }
+}
+
+.section-label--center {
+  justify-content: center;
+}
+
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+  font-size: clamp(1.7rem, 3.5vw, 2.4rem);
   color: var(--primary);
   line-height: 1.25;
   margin-bottom: 12px;
@@ -112,6 +157,65 @@ a {
   margin-right: auto;
 }
 
+/* ── CONTENT-PAGE HERO (msme, about us): tag + title + subtitle ──
+   Each page sets its own padding and background. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: var(--white);
+  text-align: center;
+}
+
+.hero-tag {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 2px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 auto 18px;
+  max-width: 700px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* ── BUTTON ── */
+.btn-snf {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--white);
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  padding: 10px 26px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover {
+    background: transparent;
+    color: var(--accent);
+  }
+}
+
+/* ── SMALL SCREENS: compact spacing ── */
 @media (max-width: 768px) {
   .heading {
     min-height: 0;
@@ -120,5 +224,25 @@ a {
 
   .page-section {
     padding: 28px 16px;
+  }
+
+  section {
+    padding: 28px 16px;
+  }
+
+  .container-snf {
+    padding: 0 8px;
+  }
+
+  .hero-tag {
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    margin-bottom: 12px;
+  }
+
+  .divider {
+    margin-bottom: 14px;
   }
 }
