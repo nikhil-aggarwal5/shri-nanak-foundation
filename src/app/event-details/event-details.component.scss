@@ -1,136 +1,238 @@
 .heading {
-    h1 {
-        color: white;
-        position: absolute;
-        text-align: center;
-        z-index: 1;
-        top: 26%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-    }
-
-    width: 100%;
-    display: flex;
-    background-image: url("../../assets/img/event.jpeg");
-    min-height: 390px;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-
-    .bg-img {
-        background-color: black;
-        opacity: 0.47;
-        width: inherit;
-        height: inherit;
-    }
+    --hero-img: url("../../assets/img/event.jpeg");
 }
 
 .w-web {
-    width: -webkit-fill-available;
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding-bottom: 20px;
+}
 
-    .events {
-        margin-bottom: 36px;
-        padding: 16px 26px;
-        box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
-        border-radius: 10px;
-        width: -webkit-fill-available;
+/* ── CARD ── */
+.events {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent);
+    border-radius: 0 0 10px 10px;
+    box-shadow: var(--shadow-md);
+    padding: 16px 24px 20px;
+    margin-bottom: 20px;
 
-        h2 {
-            font-weight: 700;
+    @media (max-width: 576px) {
+        padding: 12px 14px 16px;
+    }
+
+    /* back link */
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        width: fit-content;
+        padding: 5px 14px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-decoration: none;
+        color: var(--primary);
+        background: var(--accent-bg);
+        border: 1px solid var(--accent);
+        border-radius: 4px;
+        transition: background 0.2s, color 0.2s;
+
+        &:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+    }
+
+    /* title */
+    .mb-4 h2 {
+        font-size: clamp(1.4rem, 3vw, 2rem);
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--primary);
+        margin: 10px auto 0;
+        padding-bottom: 12px;
+        max-width: 860px;
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 52px;
+            height: 3px;
+            background: var(--accent);
+            transform: translateX(-50%);
+        }
+    }
+
+    .mb-4 {
+        margin-bottom: 1rem !important;
+    }
+
+    /* article text */
+    p,
+    li {
+        font-size: 0.97rem;
+        line-height: 1.6;
+        text-align: left;
+        color: var(--text);
+    }
+
+    @media (min-width: 768px) {
+        p {
+            text-align: justify;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+        }
+    }
+
+    p {
+        margin-bottom: 0.7rem;
+    }
+
+    strong {
+        font-weight: 700;
+        color: var(--primary);
+    }
+
+    h4 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 4px 0 8px;
+        padding-left: 12px;
+        border-left: 4px solid var(--accent);
+    }
+
+    ul {
+        padding-left: 1.2rem;
+
+        li::marker {
+            color: var(--accent);
+        }
+    }
+
+    a:not(.back-btn) {
+        color: var(--accent);
+        font-weight: 700;
+    }
+
+    /* ── Tally two-column layout ── */
+    .content {
+        justify-content: space-between;
+        gap: 24px;
+
+        .event-text {
+            flex: 1 1 55%;
+            width: auto;
+            min-width: 0;
         }
 
-        @media (max-width: 576px) {
-            padding: 10px 16px;
+        .event-detail {
+            flex: 1 1 40%;
+            width: auto;
+            margin-left: 0;
+            position: sticky;
+            top: 24px;
+            height: fit-content;
+
+            img {
+                width: 100%;
+                border: 1px solid var(--border);
+                border-bottom: 3px solid var(--accent);
+                box-shadow: var(--shadow-lg);
+            }
         }
 
-        .back-btn {
-            border: 1px solid #6c757d;
-            /* Subtle gray */
+        .register-btn {
+            display: flex;
+            justify-content: center;
+            margin-top: 16px;
+
+            a {
+                padding: 10px 26px;
+                border-radius: 4px;
+                text-decoration: none;
+                background: var(--accent);
+                border: 2px solid var(--accent);
+                color: var(--white);
+                font-weight: 700;
+                transition: background 0.2s, color 0.2s;
+
+                strong {
+                    color: inherit;
+                }
+
+                &:hover {
+                    background: transparent;
+                    color: var(--accent);
+                }
+            }
+        }
+
+        @media (max-width: 575.9px) {
+            gap: 16px;
+
+            .event-detail {
+                position: static;
+            }
+        }
+    }
+
+    /* ── Floated inline photos ── */
+    .fr,
+    .fl {
+        width: 300px;
+        max-width: 42%;
+    }
+
+    .fr {
+        float: right;
+        margin: 2px 0 8px 18px !important;
+    }
+
+    .fl {
+        float: left;
+        margin: 2px 18px 8px 0 !important;
+    }
+
+    .fr,
+    .fl,
+    .d-flex.flex-wrap img {
+        border: 1px solid var(--border);
+        border-bottom: 3px solid var(--accent);
+        box-shadow: var(--shadow-md);
+    }
+
+    /* ── Photo rows ── */
+    .d-flex.flex-wrap {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 10px;
+        margin: 4px 0 12px;
+        clear: both;
+
+        img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            margin: 0 !important;
             border-radius: 8px;
-            background-color: #717d4b;
-            width: fit-content;
-            padding: 0px 16px;
-            // display: inline-flex;
-            // align-items: center;
-            color: white;
-            /* Subtle gray */
-            text-decoration: none;
-            font-size: 14px;
-            transition: color 0.2s ease-in-out;
-        }
-
-        .back-btn:hover {
-            color: #343a40;
-            /* Darker gray on hover */
-        }
-
-        .content {
-            justify-content: space-between;
-
-            .event-text {
-                font-weight: 500;
-                width: 45%;
-                text-align: justify;
-
-                h4 {
-                    font-weight: 700;
-                }
-
-                @media (max-width: 576px) {
-                    width: fit-content;
-                }
-            }
-
-            .event-detail {
-                width: 45%;
-                margin-left: 16px;
-                // justify-content: center;
-                position: sticky; // fix for sticky
-                top: 30px; // fix for sticky
-                height: fit-content; // fix for sticky
-
-                @media (max-width: 576px) {
-                    width: inherit;
-                }
-            }
-
-            .event-text,
-            .event-detail {
-                .register-btn {
-                    display: flex;
-                    align-items: center;
-                    margin-top: 16px;
-                    justify-content: center;
-
-                    a {
-                        padding: 10px 16px;
-                        border-radius: 8px;
-                        text-decoration: none;
-                        background-color: #717d4b;
-                        color: white;
-
-                        &:hover {
-                            border: 2px solid #717d4b;
-                        }
-                    }
-                }
-            }
         }
     }
-}
 
-.img {
-    img {
-        width: 350px;
+    @media (max-width: 640px) {
+        .fr,
+        .fl {
+            float: none;
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            margin: 0 0 10px !important;
+        }
     }
-}
-
-.fr {
-    float: right;
-    width: 350px;
-}
-
-.fl {
-    float: left;
-    width: 350px;
 }

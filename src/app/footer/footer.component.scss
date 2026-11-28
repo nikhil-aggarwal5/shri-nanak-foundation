@@ -1,72 +1,155 @@
+$primary: #062424;
+$accent: #c8922a;
+$accent-light: #e0a83a;
+$divider: rgba(255, 255, 255, 0.12);
+$icon-filter: brightness(0) saturate(100%) invert(93%) sepia(10%) saturate(622%) hue-rotate(196deg) brightness(106%) contrast(94%);
+
 footer {
-    padding: 25px;
-    background-color: #062424;
-    color: white;
-    @media (min-width: 768px) { 
-        .self {
-            border-right: 1px solid white;
+    padding: 40px 24px 32px;
+    background: linear-gradient(135deg, $primary 0%, #0a3535 100%);
+    color: rgba(255, 255, 255, 0.85);
+    border-top: 3px solid $accent;
+    line-height: 1.7;
+
+    > div {
+        max-width: 1100px;
+        margin: 0 auto;
+        gap: 32px;
+    }
+
+    h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.15rem;
+        color: $accent-light;
+        margin-bottom: 14px;
+        padding-bottom: 8px;
+        position: relative;
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 36px;
+            height: 2px;
+            background: $accent;
         }
     }
 
-    @media (max-width: 767.9px) { 
-        .self {
-            border-bottom: 1px solid white;
-            padding-bottom: 24px;
-            margin-bottom: 24px;
-        }
+    p {
+        font-size: 0.95rem;
     }
 
-    .logo {
-        width: 50%;
-        border-radius: 18px;
+    .self {
+        flex: 1.2;
+
+        .logo {
+            width: 140px;
+            max-width: 50%;
+            border-radius: 14px;
+            margin-bottom: 14px;
+        }
+
+        p {
+            margin-bottom: 14px;
+        }
     }
 
     .social-connect {
+        display: flex;
+        gap: 10px;
+
         a {
-            margin: 6px;
-            height: 48px;
-            filter: brightness(0) saturate(100%) invert(93%) sepia(10%) saturate(622%) hue-rotate(196deg) brightness(106%) contrast(94%);
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transition: background 0.2s, border-color 0.2s;
+            cursor: pointer;
+
+            &:hover {
+                background: rgba($accent, 0.25);
+                border-color: $accent;
+            }
+
+            img {
+                width: 18px;
+                height: 18px;
+                filter: $icon-filter;
+            }
         }
     }
-    .quick {
-        cursor: pointer;
-        @media (min-width: 768px) { 
-            width: 310px;
-            border-right: 1px solid white;
-            margin-left: 32px;
-        }
 
-        @media (max-width: 767.9px) { 
-            border-bottom: 1px solid white;
-            padding-bottom: 24px;
-            margin-bottom: 24px;
-        }
+    .quick {
+        flex: 0.8;
+
         a {
-            color: white;
+            color: rgba(255, 255, 255, 0.85);
             text-decoration: none;
+            padding: 3px 0;
+            font-size: 0.95rem;
+            transition: color 0.2s, transform 0.2s;
+
+            &:hover {
+                color: $accent-light;
+                transform: translateX(4px);
+            }
         }
     }
 
     .contact-us {
-        @media (min-width: 768px) { 
-            margin-left: 32px;
+        flex: 1.4;
+
+        a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.85) !important;
+            transition: color 0.2s;
+
+            &:hover {
+                color: $accent-light !important;
+            }
         }
-        // @media (max-width: 767.9px) { 
-        //     margin-left: 32px;
-        // }
     }
 
     .contact-us-item {
-        margin-bottom: 16px;
-        align-items: center;
+        margin-bottom: 12px;
+        align-items: flex-start;
 
         img {
-            margin-right: 10px;
-            filter: brightness(0) saturate(100%) invert(93%) sepia(10%) saturate(622%) hue-rotate(196deg) brightness(106%) contrast(94%);
+            width: 18px;
+            height: 18px;
+            margin: 5px 12px 0 0;
+            flex-shrink: 0;
+            filter: brightness(0) saturate(100%) invert(65%) sepia(60%) saturate(500%) hue-rotate(5deg) brightness(95%);
         }
 
         p {
             margin: 0;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .self,
+        .quick {
+            padding-right: 32px;
+            border-right: 1px solid $divider;
+        }
+    }
+
+    @media (max-width: 767.9px) {
+        padding: 28px 16px 20px;
+
+        > div {
+            gap: 20px;
+        }
+
+        .self,
+        .quick {
+            padding-bottom: 20px;
+            border-bottom: 1px solid $divider;
         }
     }
 }

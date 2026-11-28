@@ -961,3 +961,99 @@ section:nth-child(even) {
     grid-column: span 1;
   }
 }
+/* ── COMPACT SPACING ON SMALL SCREENS ── */
+@media (max-width: 768px) {
+  section {
+    padding: 28px 16px;
+  }
+
+  .container-snf {
+    padding: 0 8px;
+  }
+
+  .hero {
+    padding: 32px 16px 28px;
+  }
+
+  .hero-tag {
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    margin-bottom: 12px;
+  }
+
+  .grid-2 {
+    gap: 20px !important;
+  }
+
+  .section-title {
+    margin-bottom: 8px;
+  }
+
+  .divider {
+    margin-bottom: 14px;
+  }
+
+  .stat-cards {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .challenge-box,
+  .vm-card,
+  .support-card,
+  .media-recognition,
+  .partnership-box {
+    padding: 16px;
+  }
+
+  .callout-text {
+    margin-top: 16px;
+    padding: 14px 16px;
+  }
+
+  .support-grid {
+    gap: 22px 12px;
+  }
+
+  .what-happens {
+    padding: 14px 16px;
+  }
+
+  .event-accordion .accordion-item {
+    margin-bottom: 10px;
+  }
+
+  .event-accordion .accordion-button {
+    padding: 12px 14px;
+  }
+
+  .event-accordion .accordion-body {
+    padding: 14px;
+  }
+
+  .event-cols {
+    gap: 10px;
+  }
+
+  .event-photos {
+    margin-top: 10px;
+  }
+
+  .highlights-label {
+    margin: 14px 0 8px;
+  }
+
+  .cta-strip {
+    padding: 22px 16px;
+  }
+
+  .cta-strip h2 {
+    font-size: 1.4rem;
+  }
+}

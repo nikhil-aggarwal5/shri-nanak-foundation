@@ -1,8 +1,143 @@
-/* You can add global styles to this file, and also import other style files */
+/* ── GLOBAL DESIGN TOKENS (shared across the site) ── */
+:root {
+  --primary: #062424;
+  --primary-light: #0a3535;
+  --primary-deep: #0d4040;
+  --accent: #c8922a;
+  --accent-light: #e0a83a;
+  --white: #ffffff;
+  --off-white: #f7f4ef;
+  --gray-light: #eef1f5;
+  --border: #d4dce8;
+  --accent-bg: #fff8ee;
+  --text: #2c3e50;
+  --text-muted: #5a6a7a;
+  --shadow-sm: 0 2px 16px rgba(6, 36, 36, 0.06);
+  --shadow-md: 0 4px 20px rgba(6, 36, 36, 0.07);
+  --shadow-lg: 0 12px 32px rgba(6, 36, 36, 0.12);
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Source Sans 3', sans-serif;
+  --max-width: 1100px;
+}
+
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    
-    .image {
-        border-radius: 10px;
-    }    
+  font-family: var(--font-body);
+  color: var(--text);
+  line-height: 1.7;
+  background: var(--white);
+
+  .image {
+    border-radius: 10px;
+  }
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--primary);
+}
+
+a {
+  color: var(--accent);
+
+  &:hover {
+    color: var(--primary);
+  }
+}
+
+/* ── SHARED PAGE HERO (used by gallery, events, media, donation, event details) ──
+   Each page only sets --hero-img on .heading. */
+.heading {
+  width: 100%;
+  min-height: 260px;
+  padding: 48px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    linear-gradient(135deg, rgba(6, 36, 36, 0.92) 0%, rgba(10, 53, 53, 0.85) 60%, rgba(13, 64, 64, 0.9) 100%),
+    var(--hero-img) center / cover no-repeat;
+
+  h1 {
+    position: static;
+    transform: none;
+    color: var(--white);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    margin: 0;
+    padding-bottom: 14px;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 52px;
+      height: 3px;
+      background: var(--accent);
+      transform: translateX(-50%);
+    }
+  }
+
+  .bg-img {
+    display: none;
+  }
+}
+
+/* ── SHARED SECTION HEADER / BUTTONS ── */
+.page-section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 44px 24px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+  color: var(--primary);
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.divider {
+  width: 52px;
+  height: 3px;
+  background: var(--accent);
+  margin-bottom: 20px;
+}
+
+.divider--center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-snf {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--white);
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  padding: 9px 22px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover {
+    background: transparent;
+    color: var(--accent);
+  }
+}
+
+@media (max-width: 768px) {
+  .heading {
+    min-height: 0;
+    padding: 36px 16px 32px;
+  }
+
+  .page-section {
+    padding: 28px 16px;
+  }
 }

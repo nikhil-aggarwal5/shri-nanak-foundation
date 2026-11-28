@@ -1,39 +1,93 @@
 .heading {
-    h1 {
-        color: white;
-        position: absolute;
-        text-align: center;
-        z-index: 1;
-        top: 26%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-    }
-
-    width: 100%;
-    display: flex;
-    background-image: url("../../assets/img/event.jpeg");
-    min-height: 390px;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-
-    .bg-img {
-        background-color: black;
-        opacity: 0.47;
-        width: inherit;
-        height: inherit;
-    }
+    --hero-img: url("../../assets/img/event.jpeg");
 }
 
 .w-web {
-    width: -webkit-fill-available;
+    width: 100%;
+    max-width: var(--max-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding-bottom: 28px;
 
-    .accordion {
-        box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+    h3 {
+        font-size: 1.4rem;
+        margin-bottom: 12px !important;
+        padding-left: 12px;
+        border-left: 4px solid var(--accent);
+    }
 
-        .accordion-button {
-            background-color: #d8d9d0;
+    .accordion-item {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--accent);
+        border-radius: 8px !important;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 14px;
+    }
+
+    .accordion-button {
+        background: var(--primary);
+        color: var(--white);
+        padding: 16px 24px;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        font-family: var(--font-body);
+        font-size: 1.05rem;
+        font-weight: 400;
+        line-height: 1.4;
+        letter-spacing: 0;
+        font-variant-numeric: lining-nums;
+        display: block;
+        position: relative;
+        padding-right: 56px;
+        text-align: left;
+
+        strong {
+            font-weight: 700;
+            letter-spacing: 0.2px;
         }
 
+        &:not(.collapsed) {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        &::after {
+            filter: brightness(0) invert(1) sepia(1) saturate(4) hue-rotate(5deg);
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            margin-top: -8px;
+        }
+    }
+
+    .accordion-body {
+        padding: 18px 24px 20px;
+        font-size: 0.97rem;
+        line-height: 1.7;
+        border-top: 2px solid var(--accent);
+        background: var(--white);
+        color: var(--text);
+
+        a {
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration: none;
+
+            &:hover {
+                color: var(--primary);
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .w-web .accordion-button {
+        padding: 12px 14px;
+    }
+
+    .w-web .accordion-body {
+        padding: 14px;
     }
 }

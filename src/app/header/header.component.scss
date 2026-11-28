@@ -1,20 +1,33 @@
 .bg-body-tertiary {
-    background-color: #062424 !important;
+    background: linear-gradient(135deg, #062424 0%, #0a3535 100%) !important;
     color: white;
+    border-bottom: 3px solid var(--accent);
 
-    .toggle-btn {
-        border-radius: 8px;
-        background-color: #717d4b;
-        color: #717d4b;
-    }
     .nav-link {
-        color: white;
+        color: rgba(255, 255, 255, 0.85);
+        font-weight: 600;
+        padding: 12px 14px;
+        transition: color 0.2s;
+
+        &:hover,
+        &:focus {
+            color: var(--accent-light);
+        }
     }
+
     .btn {
-        background-color: #717d4b;
+        background-color: var(--accent);
+        border: 2px solid var(--accent);
+        border-radius: 4px;
         color: white;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        transition: background 0.2s, color 0.2s;
+
         &:hover {
-            border: 2px solid #717d4b;
+            background-color: transparent;
+            color: var(--accent-light);
+            border-color: var(--accent);
         }
     }
 }
