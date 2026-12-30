@@ -15,7 +15,14 @@
       }
     </div>
   }
-  <button type="button" class="reel-fab" (click)="toggle()" [attr.aria-expanded]="open()" aria-label="Watch our reels on Instagram">
-    <span aria-hidden="true">&#9654;</span> Reels
-  </button>
 }
+<div class="fab-group">
+  <a class="fab fab-whatsapp" href="https://wa.me/+919999423356" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+    <img class="fab-icon" src="../../assets/svg/social/whatsapp.svg" alt="" aria-hidden="true">
+  </a>
+  @if (isBrowser) {
+    <button type="button" class="fab fab-instagram" (click)="toggle()" [attr.aria-expanded]="open()" aria-label="Watch our reels on Instagram">
+      <img class="fab-icon" src="../../assets/svg/social/instagram.svg" alt="" aria-hidden="true">
+    </button>
+  }
+</div>

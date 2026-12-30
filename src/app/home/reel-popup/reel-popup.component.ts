@@ -3,7 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { DomSanitizer } from '@angular/platform-browser';
 
 /**
- * Paste your reel links here (newest first), e.g.
+ * Paste post links or IDs here (reels, photos, carousels; newest first), e.g.
  *   'https://www.instagram.com/reel/C1a2B3cD4eF/'
  * If left empty, the profile embed is shown (posts inside it open in a new tab).
  */
@@ -33,7 +33,7 @@ export class ReelPopupComponent {
     protected readonly src = computed(() => {
         const code = REEL_CODES[this.index()];
         const url = code
-            ? `https://www.instagram.com/reel/${code}/embed`
+            ? `https://www.instagram.com/p/${code}/embed`
             : `https://www.instagram.com/${INSTAGRAM_HANDLE}/embed`;
         return this.sanitizer.bypassSecurityTrustResourceUrl(url);
     });
