@@ -1,0 +1,21 @@
+@if (isBrowser) {
+  @if (open()) {
+    <div class="reel-window" role="dialog" aria-label="Instagram reels from Shri Nanak Foundation">
+      <div class="reel-header">
+        <a [href]="profileUrl" target="_blank" rel="noopener noreferrer">&#64;shrinanakfoundation</a>
+        <button type="button" class="reel-btn" (click)="close()" aria-label="Close reels">&times;</button>
+      </div>
+      <iframe class="reel-frame" [src]="src()" title="Instagram reel" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      @if (count > 1) {
+        <div class="reel-nav">
+          <button type="button" class="reel-btn" (click)="prev()" aria-label="Previous reel">&lsaquo; Prev</button>
+          <span>{{ index() + 1 }} / {{ count }}</span>
+          <button type="button" class="reel-btn" (click)="next()" aria-label="Next reel">Next &rsaquo;</button>
+        </div>
+      }
+    </div>
+  }
+  <button type="button" class="reel-fab" (click)="toggle()" [attr.aria-expanded]="open()" aria-label="Watch our reels on Instagram">
+    <span aria-hidden="true">&#9654;</span> Reels
+  </button>
+}
