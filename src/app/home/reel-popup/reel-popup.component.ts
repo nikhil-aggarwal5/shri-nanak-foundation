@@ -9,7 +9,7 @@ import { DomSanitizer } from '@angular/platform-browser';
  */
 // https://www.instagram.com/reel//?knvt=YmVicDF3MWt5Zmpr
 // https://www.instagram.com/reel//?avpt=MW5sbzZjcjR2MzEyeA==
-const REEL_URLS: string[] = ['Dhhs3C3gD8O', 'DhVJUnMA7S6'];
+const REEL_URLS: string[] = [];
 const REEL_CODES = REEL_URLS
     .map(u => u.match(/\/(?:reel|reels|p)\/([\w-]+)/)?.[1] ?? u.trim())
     .filter(Boolean);
